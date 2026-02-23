@@ -1,0 +1,28 @@
+# OS
+.DS_Store
+
+# Claude Code
+CLAUDE.md
+.claude/
+
+# Terraform
+iac/**/.terraform/
+iac/**/*.tfstate
+iac/**/*.tfstate.backup
+iac/**/*.tfplan
+iac/**/.terraform.lock.hcl
+*.tfvars
+!*.tfvars.example
+
+# Secrets
+*.pem
+*.key
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# Docs (auto-generated)
+docs/
