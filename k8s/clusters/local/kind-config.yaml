@@ -1,0 +1,25 @@
+# kind 로컬 개발 클러스터 설정
+# 사용법: kind create cluster --config kind-config.yaml --name nurihaus-local
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  # Control Plane
+  - role: control-plane
+    kubeadmConfigPatches:
+      - |
+        kind: InitConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            node-labels: "ingress-ready=true"
+    extraPortMappings:
+      # Kibana UI
+      - containerPort: 30561
+        hostPort: 5601
+        protocol: TCP
+      # Elasticsearch API
+      - containerPort: 30920
+        hostPort: 9200
+        protocol: TCP
+  # Worker 노드 2개 (EKS 멀티노드 환경 시뮬레이션)
+  - role: worker
+  - role: worker
