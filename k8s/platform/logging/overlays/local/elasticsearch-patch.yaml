@@ -1,0 +1,48 @@
+# 로컬 환경 전용 패치
+# - single-node 모드 (클러스터 디스커버리 불필요)
+# - 디스크 watermark 비활성화 (kind는 호스트 디스크 공유)
+# - replica 0 (single-node에서 replica 불가)
+# - 스토리지 축소 (5Gi)
+# - 리소스 축소
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: elasticsearch
+  namespace: logging
+spec:
+  replicas: 1
+  template:
+    spec:
+      containers:
+        - name: elasticsearch
+          env:
+            - name: node.name
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: cluster.name
+              value: nurihaus-logs
+            - name: discovery.type
+              value: single-node
+            - name: ES_JAVA_OPTS
+              value: "-Xms512m -Xmx512m"
+            - name: xpack.security.enabled
+              value: "false"
+            # kind는 호스트 디스크를 공유하므로 watermark 비활성화
+            - name: cluster.routing.allocation.disk.threshold_enabled
+              value: "false"
+          resources:
+            requests:
+              cpu: 250m
+              memory: 1Gi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 5Gi

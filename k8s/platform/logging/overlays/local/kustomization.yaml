@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+patches:
+  # Elasticsearch: single-node 모드, 리소스/스토리지 축소
+  - path: elasticsearch-patch.yaml
+  # Elasticsearch: localhost:9200 접근용 NodePort
+  - path: elasticsearch-nodeport.yaml
+  # Kibana: 리소스 축소, security 비활성화
+  - path: kibana-patch.yaml
+  # Kibana: localhost:5601 접근용 NodePort
+  - path: kibana-nodeport.yaml
+  # Fluent Bit: 리소스 축소 (kind용)
+  - path: fluent-bit-patch.yaml

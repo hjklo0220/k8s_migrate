@@ -1,0 +1,14 @@
+# 로컬에서 localhost:5601로 접근하기 위한 NodePort 서비스
+# kind-config.yaml의 extraPortMappings(30561→5601)과 매핑
+apiVersion: v1
+kind: Service
+metadata:
+  name: kibana
+  namespace: logging
+spec:
+  type: NodePort
+  ports:
+    - name: http
+      port: 5601
+      targetPort: 5601
+      nodePort: 30561

@@ -1,0 +1,11 @@
+# 로컬 환경 전용 패치
+# - replicas: 0 (로컬에서는 Kibana 미배포 — 리소스 부족)
+# - Kibana 8.x는 최소 1Gi 메모리 필요하여 kind에서 운영 부담이 큼
+# - AWS EKS에서 배포 시 이 패치를 적용하지 않으면 base 기본값(replicas: 1)으로 동작
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kibana
+  namespace: logging
+spec:
+  replicas: 0

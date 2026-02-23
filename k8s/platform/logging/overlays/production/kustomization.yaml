@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+# production 환경: 고가용성 설정
+# - Elasticsearch 레플리카 3+
+# - 리소스 requests/limits 상향
+# - PDB(PodDisruptionBudget) 추가
+# - 별도 StorageClass (gp3, io1 등)
