@@ -1,0 +1,16 @@
+# 클라이언트 접근용 Service (Kibana, Fluent Bit → Elasticsearch)
+apiVersion: v1
+kind: Service
+metadata:
+  name: elasticsearch
+  namespace: logging
+  labels:
+    app: elasticsearch
+spec:
+  type: ClusterIP
+  selector:
+    app: elasticsearch
+  ports:
+    - name: http
+      port: 9200
+      targetPort: 9200

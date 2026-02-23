@@ -1,0 +1,18 @@
+# StatefulSet이 요구하는 Headless Service
+# Pod 간 안정적인 네트워크 ID 제공 (elasticsearch-0, elasticsearch-1, ...)
+apiVersion: v1
+kind: Service
+metadata:
+  name: elasticsearch-headless
+  namespace: logging
+  labels:
+    app: elasticsearch
+spec:
+  clusterIP: None
+  selector:
+    app: elasticsearch
+  ports:
+    - name: http
+      port: 9200
+    - name: transport
+      port: 9300
